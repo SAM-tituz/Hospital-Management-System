@@ -1,0 +1,48 @@
+{
+  "name": "@lib/utils",
+  "exports": {
+    "./types": {
+      "types": "./src/types.ts",
+      "default": "./dist/types.js"
+    },
+    "./tools": {
+      "types": "./src/tools/index.ts",
+      "default": "./dist/tools/index.js"
+    },
+    "./errors": {
+      "types": "./src/errors/index.ts",
+      "default": "./dist/errors/index.js"
+    },
+    "./helpers": {
+      "types": "./src/helpers/index.ts",
+      "default": "./dist/helpers/index.js"
+    },
+    "./middlewares": {
+      "types": "./src/middlewares/index.ts",
+      "default": "./dist/middlewares/index.js"
+    }
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "clean": "rm -rf dist && rm -rf node_modules",
+    "build": "tsc && resolve-tspaths"
+  },
+  "peerDependencies": {
+    "@lib/database": "workspace:*",
+    "bcrypt": "^6.0.0",
+    "drizzle-orm": "^0.44.7",
+    "express": "^5.1.0",
+    "zod": "^4.1.13"
+  },
+  "devDependencies": {
+    "@packages/typescript-config": "workspace:*",
+    "@types/bcrypt": "^6.0.0",
+    "@types/express": "^5.0.5",
+    "@types/node": "^22.15.3",
+    "resolve-tspaths": "^0.8.23",
+    "tsx": "^4.20.6"
+  },
+  "dependencies": {
+    "jose": "^6.1.2"
+  }
+}

@@ -1,0 +1,39 @@
+import { pgTable, varchar, text, timestamp, date } from "drizzle-orm/pg-core";
+import { generateNumericId } from "../utils";
+// 1. Patients Table: The Identity (Linked to QR Code)
+export const patients = pgTable("patients", {
+  id: varchar("id", { length: 30 })
+    .$defaultFn(() => generateNumericId())
+    .primaryKey(), // The ID inside the QR Code
+
+  fullName: text("full_name").notNull(),
+  phone: text("phone").notNull(), // Searchable by phone
+
+  // Demographics (Required for Prescription Header)
+  dob: date("dob").notNull(),
+  gender: text("gender").notNull(), // "Male", "Female", "Other"
+  bloodGroup: text("blood_group"),
+  address: text("address"),
+
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// // 2. Medicines Master Inventory: The Search Bar Data
+// export const medicines = pgTable("medicines", {
+//   id: uuid("id").defaultRandom().primaryKey(),
+
+//   brandName: text("brand_name").notNull(),     // "Dolo 650"
+//   genericName: text("generic_name").notNull(), // "Paracetamol IP"
+//   manufacturer: text("manufacturer"),          // "Micro Labs"
+
+//   // Auto-fill Helpers
+//   defaultType: text("default_type"),           // "Tab"
+//   defaultDosage: text("default_dosage"),       // "650mg"
+// }, (table) => {
+//   return {
+//     // Indexes make the search bar instant (0.01ms)
+//     brandIdx: index("brand_idx").on(table.brandName),
+//     genericIdx: index("generic_idx").on(table.genericName),
+//   };
+// });
+export type Patients = typeof patients.$inferSelect;

@@ -1,8 +1,13 @@
 {
   "extends": "@packages/typescript-config/react-library.json",
   "compilerOptions": {
-    "outDir": "dist"
+    "baseUrl": ".",
+    "ignoreDeprecations": "6.0",
+    "paths": {
+      "@utils/*": ["../../packages/utils/src/*"],
+      "@ui/*": ["./src/*"],
+    }
   },
   "include": ["src"],
-  "exclude": ["node_modules", "dist"]
+  "exclude": ["node_modules"]
 }

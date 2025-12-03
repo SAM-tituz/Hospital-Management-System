@@ -1,4 +1,5 @@
 {
+   "$schema": "https://json.schemastore.org/package.json",
   "name": "swasthya-project",
   "private": true,
   "scripts": {
@@ -7,8 +8,10 @@
     "lint": "turbo run lint",
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
     "check-types": "turbo run check-types",
-     "db:create": "bash ./.scripts/db.sh --create",
-    "db:delete": "bash ./.scripts/db.sh --delete"
+    "db:create": "bash ./.scripts/db.sh --create",
+    "db:delete": "bash ./.scripts/db.sh --delete",
+    "db:reset": "docker exec swasthya-postgres psql -U swasthya -d swasthya_db -c \"DROP SCHEMA public CASCADE; CREATE SCHEMA public;\"",
+    "db:push":"pnpm --filter @lib/database db:reset:migrations"
   },
   "devDependencies": {
     "prettier": "^3.6.2",

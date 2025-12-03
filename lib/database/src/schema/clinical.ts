@@ -5,8 +5,11 @@ import {
   text,
   timestamp,
   date,
+  jsonb,
+  bigint
 } from "drizzle-orm/pg-core";
-import { generateId, generateNumericId } from "../utils";
+import { generateNumericId } from "../utils";
+
 // 1. Visits Table: The Comparison View
 export const visits = pgTable("visits", {
   id: varchar("id", { length: 30 })
@@ -14,8 +17,8 @@ export const visits = pgTable("visits", {
     .primaryKey(),
 
   // LOGICAL LINKS (No Foreign Keys across services)
-  patientId: uuid("patient_id").notNull(),
-  doctorId: uuid("doctor_id").notNull(), // Used to filter "My History"
+  patientId: bigint("patient_id", { mode: "number" }).notNull(),
+  doctorId: text("doctor_id").notNull(), // Used to filter "My History"
 
   // A. Vitals (For Comparison)
   bp: text("bp"), // "120/80"
@@ -39,20 +42,21 @@ export const prescriptions = pgTable("prescriptions", {
     .primaryKey(),
 
   // Strict Link: Both tables are in the same 'clinical_db'
-  visitId: varchar("visit_id")
+  visitId: text("visit_id")
     .notNull()
     .references(() => visits.id),
 
   // Medicine Details
-  type: text("type").notNull(), // "Tab", "Cap", "Syp"
-  medicineName: text("medicine_name").notNull(),
-  dosage: text("dosage").notNull(), // "650mg"
+  data: jsonb("data").notNull(),
+  // type: text("type").notNull(), // "Tab", "Cap", "Syp"
+  // medicineName: text("medicine_name").notNull(),
+  // dosage: text("dosage").notNull(), // "650mg"
 
-  // Instructions
-  frequency: text("frequency").notNull(), // "1-0-1"
-  timing: text("timing").notNull(), // "After Food"
-  duration: text("duration").notNull(), // "5 Days"
-  quantity: text("quantity").notNull(), // "10 Tabs"
+  // // Instructions
+  // frequency: text("frequency").notNull(), // "1-0-1"
+  // timing: text("timing").notNull(), // "After Food"
+  // duration: text("duration").notNull(), // "5 Days"
+  // quantity: text("quantity").notNull(), // "10 Tabs"
 });
 export type Prescriptions = typeof prescriptions.$inferSelect;
 export type Visits = typeof visits.$inferSelect;

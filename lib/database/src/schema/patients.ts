@@ -1,19 +1,26 @@
-import { pgTable, varchar, text, timestamp, date } from "drizzle-orm/pg-core";
+import {
+  pgTable,
+  varchar,
+  text,
+  timestamp,
+  integer,
+  jsonb,
+  bigserial
+} from "drizzle-orm/pg-core";
 import { generateNumericId } from "../utils";
 // 1. Patients Table: The Identity (Linked to QR Code)
 export const patients = pgTable("patients", {
-  id: varchar("id", { length: 30 })
-    .$defaultFn(() => generateNumericId())
-    .primaryKey(), // The ID inside the QR Code
-
+  // id: varchar("id", { length: 30 })
+  //   .$defaultFn(() => generateNumericId())
+  //   .primaryKey(), // The ID inside the QR Code
+  id: bigserial("id", { mode: "number" }).primaryKey(),
   fullName: text("full_name").notNull(),
   phone: text("phone").notNull(), // Searchable by phone
 
-  // Demographics (Required for Prescription Header)
-  dob: date("dob").notNull(),
+  age: integer("age").notNull(),
   gender: text("gender").notNull(), // "Male", "Female", "Other"
   bloodGroup: text("blood_group"),
-  address: text("address"),
+  address: jsonb("address"),
 
   createdAt: timestamp("created_at").defaultNow(),
 });

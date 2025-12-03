@@ -1,0 +1,31 @@
+{
+  "name": "@packages/utils",
+  "version": "1.0.0",
+  "exports": {
+    "./config": "./src/config/index.ts",
+    "./types": "./src/types/index.ts",
+    "./helpers": "./src/helpers/index.ts",
+    "./server": "./src/server/index.ts",
+    "./actions": "./src/actions/index.ts"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "clean": "rm -rf node_modules"
+  },
+  "devDependencies": {
+    "@packages/typescript-config": "workspace:*",
+    "@types/next": "^9.0.0",
+    "@types/node": "^22.15.3",
+    "@types/react": "19.2.2",
+    "next": "^16.0.1",
+    "typescript": "5.9.2"
+  },
+  "peerDependencies": {
+    "next": "^16.0.1",
+    "react": "^19.2.0"
+  },
+  "dependencies": {
+    "react-hook-form": "^7.67.0",
+    "server-only": "^0.0.1"
+  }
+}

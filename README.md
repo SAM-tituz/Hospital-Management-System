@@ -133,3 +133,267 @@ Learn more about the power of Turborepo:
 - [Filtering](https://turborepo.com/docs/crafting-your-repository/running-tasks#using-filters)
 - [Configuration Options](https://turborepo.com/docs/reference/configuration)
 - [CLI Usage](https://turborepo.com/docs/reference/command-line-reference)
+
+```
+swasthya-project
+├─ .npmrc
+├─ .scripts
+│  └─ db.sh
+├─ apps
+│  ├─ admin
+│  │  ├─ app
+│  │  │  ├─ fonts
+│  │  │  │  ├─ GeistMonoVF.woff
+│  │  │  │  └─ GeistVF.woff
+│  │  │  ├─ layout.tsx
+│  │  │  └─ page.tsx
+│  │  ├─ eslint.config.js
+│  │  ├─ next-env.d.ts
+│  │  ├─ next.config.js
+│  │  ├─ package.json
+│  │  ├─ postcss.config.mjs
+│  │  ├─ public
+│  │  │  ├─ file-text.svg
+│  │  │  ├─ globe.svg
+│  │  │  ├─ next.svg
+│  │  │  ├─ turborepo-dark.svg
+│  │  │  ├─ turborepo-light.svg
+│  │  │  ├─ vercel.svg
+│  │  │  └─ window.svg
+│  │  ├─ README.md
+│  │  └─ tsconfig.json
+│  ├─ api
+│  │  ├─ package.json
+│  │  ├─ src
+│  │  │  ├─ config.ts
+│  │  │  ├─ controllers
+│  │  │  │  ├─ auth.controller.ts
+│  │  │  │  ├─ patient.controller.ts
+│  │  │  │  └─ visit.controller.ts
+│  │  │  ├─ db.ts
+│  │  │  ├─ index.ts
+│  │  │  ├─ routes
+│  │  │  │  ├─ auth.route.ts
+│  │  │  │  ├─ index.ts
+│  │  │  │  ├─ patient.routes.ts
+│  │  │  │  └─ visit.route.ts
+│  │  │  └─ server.ts
+│  │  └─ tsconfig.json
+│  └─ site
+│     ├─ eslint.config.js
+│     ├─ next-env.d.ts
+│     ├─ next.config.js
+│     ├─ package.json
+│     ├─ postcss.config.mjs
+│     ├─ public
+│     ├─ README.md
+│     ├─ src
+│     │  ├─ app
+│     │  │  ├─ (onboarding)
+│     │  │  │  └─ auth
+│     │  │  │     ├─ layout.tsx
+│     │  │  │     └─ sign-in
+│     │  │  │        ├─ page.tsx
+│     │  │  │        ├─ _components
+│     │  │  │        │  └─ sign-in-form.tsx
+│     │  │  │        └─ _lib
+│     │  │  │           ├─ actions.ts
+│     │  │  │           └─ validations.ts
+│     │  │  ├─ dashboard
+│     │  │  │  ├─ lib
+│     │  │  │  │  └─ action.ts
+│     │  │  │  └─ page.tsx
+│     │  │  ├─ fonts
+│     │  │  │  ├─ GeistMonoVF.woff
+│     │  │  │  └─ GeistVF.woff
+│     │  │  ├─ layout.tsx
+│     │  │  ├─ page.tsx
+│     │  │  └─ patients
+│     │  │     └─ [patientid]
+│     │  │        └─ consult
+│     │  │           └─ page.tsx
+│     │  └─ components
+│     │     ├─ AppSidebar.tsx
+│     │     └─ Header.tsx
+│     └─ tsconfig.json
+├─ lib
+│  ├─ database
+│  │  ├─ package.json
+│  │  ├─ src
+│  │  │  ├─ drizzle.config.ts
+│  │  │  ├─ index.ts
+│  │  │  ├─ migrations
+│  │  │  │  ├─ 0000_skinny_dagger.sql
+│  │  │  │  └─ meta
+│  │  │  │     ├─ 0000_snapshot.json
+│  │  │  │     └─ _journal.json
+│  │  │  ├─ schema
+│  │  │  │  ├─ clinical.ts
+│  │  │  │  ├─ index.ts
+│  │  │  │  ├─ patients.ts
+│  │  │  │  └─ user.ts
+│  │  │  └─ utils
+│  │  │     ├─ id.ts
+│  │  │     └─ index.ts
+│  │  └─ tsconfig.json
+│  └─ utils
+│     ├─ package.json
+│     ├─ src
+│     │  ├─ errors
+│     │  │  ├─ catcher.ts
+│     │  │  ├─ handler.ts
+│     │  │  ├─ index.ts
+│     │  │  └─ status-codes.ts
+│     │  ├─ helpers
+│     │  │  ├─ index.ts
+│     │  │  ├─ process.ts
+│     │  │  └─ session.ts
+│     │  ├─ middlewares
+│     │  │  ├─ api.middleware.ts
+│     │  │  ├─ authentication.middleware.ts
+│     │  │  ├─ authorization.middleware.ts
+│     │  │  ├─ index.ts
+│     │  │  └─ validation.middleware.ts
+│     │  └─ types.ts
+│     └─ tsconfig.json
+├─ package.json
+├─ packages
+│  ├─ eslint-config
+│  │  ├─ base.js
+│  │  ├─ next.js
+│  │  ├─ package.json
+│  │  ├─ react-internal.js
+│  │  └─ README.md
+│  ├─ typescript-config
+│  │  ├─ base.json
+│  │  ├─ nextjs.json
+│  │  ├─ package.json
+│  │  ├─ react-library.json
+│  │  └─ server.json
+│  ├─ ui
+│  │  ├─ components.json
+│  │  ├─ eslint.config.mjs
+│  │  ├─ package.json
+│  │  ├─ postcss.config.mjs
+│  │  ├─ src
+│  │  │  ├─ components
+│  │  │  │  ├─ icons.tsx
+│  │  │  │  ├─ loaders
+│  │  │  │  │  ├─ rotating-lines.tsx
+│  │  │  │  │  ├─ spinner.tsx
+│  │  │  │  │  └─ wavy-bubbles.tsx
+│  │  │  │  ├─ print
+│  │  │  │  │  └─ prescription-template.tsx
+│  │  │  │  ├─ registry
+│  │  │  │  │  ├─ data-form
+│  │  │  │  │  │  ├─ data-form-container.tsx
+│  │  │  │  │  │  ├─ data-form-error.tsx
+│  │  │  │  │  │  ├─ data-form-field.tsx
+│  │  │  │  │  │  ├─ data-form-submission.tsx
+│  │  │  │  │  │  ├─ data-form.tsx
+│  │  │  │  │  │  └─ index.ts
+│  │  │  │  │  ├─ inputs
+│  │  │  │  │  │  ├─ date.tsx
+│  │  │  │  │  │  ├─ index.ts
+│  │  │  │  │  │  └─ password.tsx
+│  │  │  │  │  └─ time-picker
+│  │  │  │  │     ├─ time-period-select.tsx
+│  │  │  │  │     ├─ time-picker-input.tsx
+│  │  │  │  │     └─ time-picker.tsx
+│  │  │  │  └─ ui
+│  │  │  │     ├─ accordion.tsx
+│  │  │  │     ├─ alert-dialog.tsx
+│  │  │  │     ├─ alert.tsx
+│  │  │  │     ├─ aspect-ratio.tsx
+│  │  │  │     ├─ avatar.tsx
+│  │  │  │     ├─ badge.tsx
+│  │  │  │     ├─ breadcrumb.tsx
+│  │  │  │     ├─ button.tsx
+│  │  │  │     ├─ calendar.tsx
+│  │  │  │     ├─ card.tsx
+│  │  │  │     ├─ carousel.tsx
+│  │  │  │     ├─ chart.tsx
+│  │  │  │     ├─ checkbox.tsx
+│  │  │  │     ├─ collapsible.tsx
+│  │  │  │     ├─ command.tsx
+│  │  │  │     ├─ context-menu.tsx
+│  │  │  │     ├─ dialog.tsx
+│  │  │  │     ├─ drawer.tsx
+│  │  │  │     ├─ dropdown-menu.tsx
+│  │  │  │     ├─ form.tsx
+│  │  │  │     ├─ hover-card.tsx
+│  │  │  │     ├─ input-otp.tsx
+│  │  │  │     ├─ input.tsx
+│  │  │  │     ├─ label.tsx
+│  │  │  │     ├─ menubar.tsx
+│  │  │  │     ├─ navigation-menu.tsx
+│  │  │  │     ├─ pagination.tsx
+│  │  │  │     ├─ popover.tsx
+│  │  │  │     ├─ progress.tsx
+│  │  │  │     ├─ radio-group.tsx
+│  │  │  │     ├─ resizable.tsx
+│  │  │  │     ├─ scroll-area.tsx
+│  │  │  │     ├─ select.tsx
+│  │  │  │     ├─ separator.tsx
+│  │  │  │     ├─ sheet.tsx
+│  │  │  │     ├─ sidebar.tsx
+│  │  │  │     ├─ skeleton.tsx
+│  │  │  │     ├─ slider.tsx
+│  │  │  │     ├─ sonner.tsx
+│  │  │  │     ├─ switch.tsx
+│  │  │  │     ├─ table.tsx
+│  │  │  │     ├─ tabs.tsx
+│  │  │  │     ├─ textarea.tsx
+│  │  │  │     ├─ toggle-group.tsx
+│  │  │  │     ├─ toggle.tsx
+│  │  │  │     └─ tooltip.tsx
+│  │  │  ├─ hooks
+│  │  │  │  ├─ use-data-form-state.ts
+│  │  │  │  └─ use-mobile.ts
+│  │  │  ├─ lib
+│  │  │  │  └─ utils.ts
+│  │  │  ├─ providers
+│  │  │  │  ├─ auth-provider.tsx
+│  │  │  │  ├─ global-provider.tsx
+│  │  │  │  └─ theme-mode-provider.tsx
+│  │  │  └─ theme.css
+│  │  └─ tsconfig.json
+│  └─ utils
+│     ├─ package.json
+│     ├─ src
+│     │  ├─ actions
+│     │  │  └─ index.ts
+│     │  ├─ config
+│     │  │  └─ index.ts
+│     │  ├─ helpers
+│     │  │  ├─ blob.ts
+│     │  │  ├─ composition.ts
+│     │  │  ├─ conversion.ts
+│     │  │  ├─ data-table.ts
+│     │  │  ├─ debounce.ts
+│     │  │  ├─ error.ts
+│     │  │  ├─ format.ts
+│     │  │  ├─ id.ts
+│     │  │  ├─ index.ts
+│     │  │  ├─ search-param.ts
+│     │  │  ├─ text.ts
+│     │  │  └─ time-picker.ts
+│     │  ├─ server
+│     │  │  ├─ catcher.ts
+│     │  │  ├─ env.ts
+│     │  │  ├─ error.ts
+│     │  │  ├─ index.ts
+│     │  │  ├─ retriever.ts
+│     │  │  └─ session.ts
+│     │  └─ types
+│     │     ├─ field.ts
+│     │     ├─ index.ts
+│     │     ├─ response.ts
+│     │     └─ user.ts
+│     └─ tsconfig.json
+├─ pnpm-lock.yaml
+├─ pnpm-workspace.yaml
+├─ README.md
+└─ turbo.json
+
+```

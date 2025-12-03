@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json.schemastore.org/package.json",
+  "name": "@app/api",
+  "version": "0.0.0",
+  "description": "",
+  "private": true,
+  "scripts": {
+    "dev": "nodemon --exec tsx ./src/index.ts ",
+    "build": "tsc && resolve-tspaths",
+    "start": "node -r esbuild-register dist",
+    "clean": "rm -rf dist && rm -rf node_modules"
+  },
+  "dependencies": {
+    "@lib/database": "workspace:*",
+    "@lib/utils": "workspace:*",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "drizzle-orm": "^0.44.7",
+    "esbuild-register": "^3.6.0",
+    "express": "^5.1.0",
+    "morgan": "^1.10.1",
+    "zod": "^4.1.13"
+  },
+  "devDependencies": {
+    "@packages/typescript-config": "workspace:*",
+    "@types/bcrypt": "^6.0.0",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.5",
+    "@types/morgan": "^1.9.10",
+    "@types/node": "^22.15.3",
+    "bcrypt": "^6.0.0",
+    "drizzle-kit": "^0.31.7",
+    "esbuild": "^0.27.0",
+    "nodemon": "^3.1.11",
+    "resolve-tspaths": "^0.8.23",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  }
+}

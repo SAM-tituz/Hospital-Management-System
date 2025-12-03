@@ -1,5 +1,5 @@
 {
-  "id": "ee26cbbc-a7cd-4898-ae8b-5bc0c8f41f0a",
+  "id": "4ea8de2c-a4a5-4ce7-8546-c97bcb189439",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
@@ -101,49 +101,13 @@
         },
         "visit_id": {
           "name": "visit_id",
-          "type": "varchar",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "type": {
-          "name": "type",
           "type": "text",
           "primaryKey": false,
           "notNull": true
         },
-        "medicine_name": {
-          "name": "medicine_name",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "dosage": {
-          "name": "dosage",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "frequency": {
-          "name": "frequency",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "timing": {
-          "name": "timing",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "duration": {
-          "name": "duration",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "quantity": {
-          "name": "quantity",
-          "type": "text",
+        "data": {
+          "name": "data",
+          "type": "jsonb",
           "primaryKey": false,
           "notNull": true
         }
@@ -182,13 +146,13 @@
         },
         "patient_id": {
           "name": "patient_id",
-          "type": "uuid",
+          "type": "bigint",
           "primaryKey": false,
           "notNull": true
         },
         "doctor_id": {
           "name": "doctor_id",
-          "type": "uuid",
+          "type": "text",
           "primaryKey": false,
           "notNull": true
         },
@@ -250,7 +214,7 @@
       "columns": {
         "id": {
           "name": "id",
-          "type": "varchar(30)",
+          "type": "bigserial",
           "primaryKey": true,
           "notNull": true
         },
@@ -266,9 +230,9 @@
           "primaryKey": false,
           "notNull": true
         },
-        "dob": {
-          "name": "dob",
-          "type": "date",
+        "age": {
+          "name": "age",
+          "type": "integer",
           "primaryKey": false,
           "notNull": true
         },
@@ -286,7 +250,7 @@
         },
         "address": {
           "name": "address",
-          "type": "text",
+          "type": "jsonb",
           "primaryKey": false,
           "notNull": false
         },

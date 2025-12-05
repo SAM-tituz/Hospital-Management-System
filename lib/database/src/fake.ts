@@ -1,7 +1,6 @@
 import bcrypt from "bcrypt";
 import * as dotenv from "dotenv";
 import { drizzle } from "drizzle-orm/node-postgres";
-// import { eq } from "drizzle-orm";
 import pg from "pg";
 import { users,patients } from "./schema";
 import * as schema from "./schema";

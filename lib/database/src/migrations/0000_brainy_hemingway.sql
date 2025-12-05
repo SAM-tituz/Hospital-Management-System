@@ -32,6 +32,16 @@ CREATE TABLE "visits" (
 	"visit_date" timestamp DEFAULT now()
 );
 --> statement-breakpoint
+CREATE TABLE "medicines" (
+	"id" bigserial PRIMARY KEY NOT NULL,
+	"brand_name" text NOT NULL,
+	"generic_name" text NOT NULL,
+	"manufacturer" text,
+	"default_type" text,
+	"default_dosage" text,
+	"created_at" timestamp DEFAULT now()
+);
+--> statement-breakpoint
 CREATE TABLE "patients" (
 	"id" bigserial PRIMARY KEY NOT NULL,
 	"full_name" text NOT NULL,
@@ -43,4 +53,6 @@ CREATE TABLE "patients" (
 	"created_at" timestamp DEFAULT now()
 );
 --> statement-breakpoint
-ALTER TABLE "prescriptions" ADD CONSTRAINT "prescriptions_visit_id_visits_id_fk" FOREIGN KEY ("visit_id") REFERENCES "public"."visits"("id") ON DELETE no action ON UPDATE no action;
+ALTER TABLE "prescriptions" ADD CONSTRAINT "prescriptions_visit_id_visits_id_fk" FOREIGN KEY ("visit_id") REFERENCES "public"."visits"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
+CREATE INDEX "brand_idx" ON "medicines" USING btree ("brand_name");--> statement-breakpoint
+CREATE INDEX "generic_idx" ON "medicines" USING btree ("generic_name");

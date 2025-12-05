@@ -20,7 +20,8 @@
     "db:studio": "drizzle-kit studio --config=src/drizzle.config.ts ",
     "db:seed": "tsx src/seed",
     "db:reset:migrations": "rm -rf src/migrations && pnpm db:push",
-    "db:fake": "tsx src/fake"
+    "db:fake": "tsx src/fake",
+    "db:data": "tsx src/medicine_data"
   },
   "devDependencies": {
     "@packages/typescript-config": "workspace:*",

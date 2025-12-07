@@ -38,7 +38,7 @@ export const searchPatients = async (query: {
   if (query.phone) params.append("phone", query.phone);
 
   const res = await retrieve(
-    `http://localhost:3000/v1/patient/search?${params.toString()}`,
+    `${config.API_URL}/v1/patient/search?${params.toString()}`,
     {
       method: "GET",
       // Next.js caching: Don't cache search results
@@ -50,7 +50,7 @@ export const searchPatients = async (query: {
 };
 export const getMyHistory = async (patientId: string) => {
   const res = await retrieve(
-    `http://localhost:3000/v1/visit/doctor-history?patientId=${patientId}`,
+    `${config.API_URL}/v1/visit/doctor-history?patientId=${patientId}`,
     {
       method: "GET",
       cache: "no-store",
@@ -60,12 +60,24 @@ export const getMyHistory = async (patientId: string) => {
 };
 
 export const createVisit = async (data: any) => {
-  const res = await retrieve(`http://localhost:3000/v1/visit`, {
+  const res = await retrieve(`${config.API_URL}/v1/visit`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json", 
     },
     body: JSON.stringify(data),
+  });
+  return handleResponse(res);
+};
+// ... existing imports
+
+export const searchMedicines = async (query: string) => {
+  // Don't search for tiny strings to save server load
+  if (!query || query.length < 3) return []; 
+  
+  const res = await retrieve(`${config.API_URL}/v1/visit/medicines/search?q=${query}`, {
+    method: "GET",
+    cache: "no-store", 
   });
   return handleResponse(res);
 };

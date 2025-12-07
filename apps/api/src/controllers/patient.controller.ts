@@ -63,7 +63,7 @@ export const createPatient: AppController = catchAsync(async (req, res) => {
 });
 
 export const searchPatients: AppController = catchAsync(
-  async (req: Request, res: Response) => {
+  async (req, res) => {
  
     const {  name, phone } = req.query;
     const {  id } = req.query;

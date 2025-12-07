@@ -16,6 +16,7 @@
     "@packages/ui": "workspace:*",
     "@tailwindcss/postcss": "^4.1.17",
     "@tanstack/react-query": "^5.90.11",
+    "date-fns": "^4.1.0",
     "lucide-react": "^0.555.0",
     "next": "^16.0.1",
     "postcss": "^8.5.6",
